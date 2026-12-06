@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="330" fill="#ffffff"/>
+
+  <!-- Container boundary -->
+  <rect x="10" y="35" width="715" height="235" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="367" y="60" text-anchor="middle" font-weight="bold" font-size="15">Docker container: penguins-etl (python:3.13-slim)</text>
+
+  <!-- Input -->
+  <rect x="25" y="105" width="120" height="100" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="85" y="132" text-anchor="middle" font-weight="bold">Input source</text>
+  <text x="85" y="152" text-anchor="middle" font-size="12">data/penguins_</text>
+  <text x="85" y="168" text-anchor="middle" font-size="12">sample.csv</text>
+  <text x="85" y="188" text-anchor="middle" font-size="12">(CSV, in image)</text>
+
+  <!-- Extract -->
+  <rect x="200" y="105" width="130" height="100" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="265" y="132" text-anchor="middle" font-weight="bold">Extract</text>
+  <text x="265" y="152" text-anchor="middle" font-size="12">Read the CSV and</text>
+  <text x="265" y="168" text-anchor="middle" font-size="12">check required</text>
+  <text x="265" y="184" text-anchor="middle" font-size="12">columns</text>
+
+  <!-- Transform -->
+  <rect x="385" y="105" width="140" height="100" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="455" y="130" text-anchor="middle" font-weight="bold">Transform</text>
+  <text x="455" y="148" text-anchor="middle" font-size="12">Reject missing/invalid</text>
+  <text x="455" y="163" text-anchor="middle" font-size="12">mass, drop duplicates,</text>
+  <text x="455" y="178" text-anchor="middle" font-size="12">grams to kg, count and</text>
+  <text x="455" y="193" text-anchor="middle" font-size="12">average by species + island</text>
+
+  <!-- Load -->
+  <rect x="580" y="105" width="130" height="100" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="645" y="132" text-anchor="middle" font-weight="bold">Load</text>
+  <text x="645" y="152" text-anchor="middle" font-size="12">Write summary.csv</text>
+  <text x="645" y="168" text-anchor="middle" font-size="12">and a SQLite table;</text>
+  <text x="645" y="184" text-anchor="middle" font-size="12">print run metrics</text>
+
+  <!-- Host output -->
+  <rect x="800" y="95" width="190" height="120" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="895" y="122" text-anchor="middle" font-weight="bold">Output (on the host)</text>
+  <text x="895" y="144" text-anchor="middle" font-size="12">./output/summary.csv</text>
+  <text x="895" y="160" text-anchor="middle" font-size="12">./output/penguins.db</text>
+  <text x="895" y="182" text-anchor="middle" font-size="12" fill="#555">Persists after the container</text>
+  <text x="895" y="197" text-anchor="middle" font-size="12" fill="#555">exits (bind mount)</text>
+
+  <!-- Arrows -->
+  <line x1="145" y1="155" x2="198" y2="155" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="172" y="145" text-anchor="middle" font-size="11">CSV</text>
+  <line x1="330" y1="155" x2="383" y2="155" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="357" y="145" text-anchor="middle" font-size="11">rows</text>
+  <line x1="525" y1="155" x2="578" y2="155" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="552" y="145" text-anchor="middle" font-size="11">summary</text>
+  <line x1="710" y1="155" x2="798" y2="155" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="754" y="135" text-anchor="middle" font-size="11">CSV + SQLite</text>
+  <text x="754" y="148" text-anchor="middle" font-size="11">files</text>
+
+  <text x="500" y="298" text-anchor="middle" font-size="12" fill="#555">No external services. /app/output in the container is mounted from ./output on the host: docker run -v "$(pwd)/output:/app/output"</text>
+</svg>
