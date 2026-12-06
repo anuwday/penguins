@@ -1,6 +1,6 @@
-"""Automated tests for the penguins ETL pipeline.
+"""Tests for penguins ETL pipeline.
 
-Run with: pytest -q   (or the Docker test command in README.md)
+Run: pytest -q   (or Docker test command in README.md)
 """
 
 import csv

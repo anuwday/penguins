@@ -1,9 +1,9 @@
 """Palmer Penguins ETL pipeline.
 
-Extract  : read a CSV of penguin measurements.
+Extract  : read CSV of penguin measurements.
 Transform: reject invalid rows, drop duplicates, convert grams to kilograms,
-           and summarize count and average body mass by species and island.
-Load     : write the summary to summary.csv and to a SQLite table.
+           & summarize count & average body mass by species and island.
+Load     : insert summary to summary.csv and to a SQLite table.
 """
 
 import csv
