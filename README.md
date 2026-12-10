@@ -89,3 +89,6 @@ Tests resides in`tests/test_pipeline.py`.
   mkdir -p output
   docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/anuwday/penguins:0.1.0
   ```
+- **Cloud run (AWS EC2):** the published image was run on an EC2 instance. Run and saved output is shown below.
+  ![EC2 run](assets/ec2-run.png)
+  ![EC2 tests](assets/ec2-tests.png)
