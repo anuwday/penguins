@@ -84,3 +84,8 @@ Tests resides in`tests/test_pipeline.py`.
 ## Extra credit
 - **Run metrics:** Shown in console output that every run prints records read, rejected, duplicates removed, records written and elapsed seconds.
 - **Database load:** Summary is in SQLite at `output/penguins.db`. Path comes from the `DB_PATH` environment variable.
+- **Published image (GHCR, versioned):** run it without building:
+  ```bash
+  mkdir -p output
+  docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/anuwday/penguins:0.1.0
+  ```
